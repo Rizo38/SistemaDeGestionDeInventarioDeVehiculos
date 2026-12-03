@@ -9,8 +9,6 @@ package com.mycompany.sistemadegestiondeinventariodevehiculos;
  * @author RizoR
  */
 public class SistemaDeGestionDeInventarioDeVehiculos {
-
-    public static void main(String[] args) {
-        System.out.println("Hello World!");
-    }
+// instanciar objetos de la clase vehiculo y arbol binario de busqueda
+    
 }
