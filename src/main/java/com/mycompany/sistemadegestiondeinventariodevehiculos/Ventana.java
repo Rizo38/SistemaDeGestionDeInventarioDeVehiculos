@@ -10,15 +10,65 @@ package com.mycompany.sistemadegestiondeinventariodevehiculos;
  */
 public class Ventana extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Ventana.class.getName());
+    private final ArbolBinarioBusqueda arbol = new ArbolBinarioBusqueda();
 
     /**
      * Creates new form Ventana
      */
-    public Ventana() {
-        initComponents();
-    }
 
+
+    // Constructor de la clase Ventana
+    public Ventana() {
+    initComponents();
+    inicializarComponentesAdicionales(); // falta crear el método
+
+    // Recorridos del ABB
+    jButton1.addActionListener(e -> recInorden()); // INORDEN
+    jButton2.addActionListener(e -> recPreorden()); // PREORDEN
+    jButton3.addActionListener(e -> recPostorden()); // POSTORDEN
+    jButton4.addActionListener(e -> graficar()); // Graficar Falta crear el método
+    
+
+    // Consultas adicionales sobre el ABB
+    jButton5.addActionListener(e -> eliminar());
+    jButton6.addActionListener(e -> BusquedaMenorMayorCodigo());
+    jButton7.addActionListener(e -> CantidadNodosHoja());
+    jButton8.addActionListener(e -> AlturaArbol());
+    jButton9.addActionListener(e -> VehiculosRecientesHoja()); // falta implementar una mejor estructura en la distribución GUI
+    // jButton10.addActionListener(e -> guardarVehiculo()); se elimina dado que ya está implementada en otra parte del código 
+    
+
+    // Inicializar el JComboBox con las categorías de vehículos
+    jComboBox1.removeAllItems();
+    jComboBox1.addItem("Automóvil");
+    jComboBox1.addItem("SUV");
+    jComboBox1.addItem("Pickup");
+    jComboBox1.addItem("Microbús");
+    jComboBox1.addItem("Eléctrico");
+
+}
+    
+
+    private void guardarVehiculo() {
+        try {
+            int codigo = Integer.parseInt(jTextField1.getText().trim());
+            String marca = jTextField2.getText().trim();
+            String modelo = jTextField3.getText().trim();
+            String categoria = (String) jComboBox1.getSelectedItem(); // obtener la categoría seleccionada del JComboBox
+            int anio = Integer.parseInt(jTextField4.getText().trim());
+
+            Vehiculo vehiculo = new Vehiculo(codigo, marca, modelo, categoria, anio); // crear un nuevo objeto Vehiculo con los datos ingresados
+            if (arbol.insertar(vehiculo)) {
+                jLabel7.setText("Vehículo insertado.");
+            } else {
+                jLabel7.setText("Ya existe un vehículo con ese código.");
+            }
+        } catch (NumberFormatException ex) { // capturar la excepción si el código o el año no son números válidos
+            jLabel7.setText("Por favor, ingrese números enteros positivos válidos.");
+        } catch (IllegalArgumentException ex) {
+            jLabel7.setText(ex.getMessage()); // mostrar el mensaje de error si los datos del vehículo no son válidos
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -56,7 +106,7 @@ public class Ventana extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("Siste de Gesitón de Inventario de Vehículos");
+        jLabel1.setText("Sistema de Gestión de Inventario de Vehículos");
 
         jLabel2.setText("Código del Vehículo");
 
@@ -81,7 +131,9 @@ public class Ventana extends javax.swing.JFrame {
 
         jLabel6.setText("Año");
 
-        jTextField5.setText("Buscar");
+        jTextField5.setText("Buscar"); // Implementar la funcionalidad de búsqueda por código, marca, modelo, categoría o año
+        // además ocultar el texto "Buscar" cuando el usuario haga clic en el campo de texto y mostrarlo nuevamente si el campo queda vacío
+        // no se solicita de manera explícita, pero es una buena práctica de usabilidad
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -91,7 +143,7 @@ public class Ventana extends javax.swing.JFrame {
                 {null, null, null, null, null}
             },
             new String [] {
-                "Código del Veghículo", "Marca", "Modelo", "Categoría", "Año"
+                "Código del Vehículo", "Marca", "Modelo", "Categoría", "Año"
             }
         ));
         jScrollPane1.setViewportView(jTable1);
@@ -107,7 +159,7 @@ public class Ventana extends javax.swing.JFrame {
 
         jButton4.setText("jButton4");
 
-        jButton5.setText("Borrar");
+        jButton5.setText("Eliminar");
 
         jButton6.setText("Búsqueda de menor y mayor por código");
 
@@ -118,6 +170,7 @@ public class Ventana extends javax.swing.JFrame {
         jButton9.setText("Vehículos Recientes Nodo Hoja");
 
         jButton10.setText("Guardar");
+        jButton10.addActionListener(this::jButton10ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -250,6 +303,8 @@ public class Ventana extends javax.swing.JFrame {
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
         // TODO add your handling code here:
+        // implementación de las múltiples opciones
+        
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
@@ -259,6 +314,12 @@ public class Ventana extends javax.swing.JFrame {
     private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField3ActionPerformed
+
+    private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
+
+        // TODO add your handling code here:
+        guardarVehiculo();
+    }//GEN-LAST:event_jButton10ActionPerformed
 
     /**
      * @param args the command line arguments

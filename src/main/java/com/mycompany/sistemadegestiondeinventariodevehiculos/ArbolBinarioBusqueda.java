@@ -4,22 +4,35 @@ public class ArbolBinarioBusqueda {
     Nodo raiz;
     
     // inserción de nodos
-    public void insertar (Vehiculo vehiculo) {
-        raiz = insertarRec(raiz, vehiculo);
+    public boolean insertar (Vehiculo vehiculo) {
+        if (vehiculo == null) {
+            throw new IllegalArgumentException("El vehículo no puede ser nulo.");
+        }
+
+        vehiculo.validarDatos(); // validar los datos del vehículo antes de insertarlo en el árbol
+        // Comprobar todos los datos antes de modificar el árbol
+        if (buscar(vehiculo.getCodigo())) {
+            return false; // el código del vehículo ya existe en el árbol
+        }
+
+        raiz = insertarRec(raiz, vehiculo); // insertar recursivamente el vehículo en el árbol
+        return true;
     }
     
     private Nodo insertarRec (Nodo actual, Vehiculo vehiculo) {
         if (actual == null) {
-            return new Nodo(vehiculo);
+            return new Nodo(vehiculo); // crea un nuevo nodo con el vehículo y lo retorna
         }
 
+        /* variables auxiliares
         int codigo = vehiculo.getCodigo();
         int codigoActual = actual.vehiculo.getCodigo();
-        
-        if (codigo < codigoActual) {
-            actual.izquierdo = insertarRec(actual.izquierdo, vehiculo);
-        } else if (codigo > codigoActual) {
-            actual.derecho = insertarRec (actual.derecho, vehiculo);
+        */
+
+        if (vehiculo.getCodigo() < actual.vehiculo.getCodigo()) { // compara el código del vehículo con el código del nodo
+            actual.izquierdo = insertarRec(actual.izquierdo, vehiculo); // inserta recursivamente en el subárbol izquierdo
+        } else {
+            actual.derecho = insertarRec(actual.derecho, vehiculo);
         }
         
         return actual;
@@ -88,7 +101,7 @@ public class ArbolBinarioBusqueda {
             int min = encontrarMinimo(actual.derecho);
 
             // check point
-            actual.vehiculo.setCodigo(min); // realiza la actualización del código del vehículo con el mínimo encontrado
+            // actual.vehiculo.setCodigo(min); // realiza la actualización del código del vehículo con el mínimo encontrado
             actual.derecho = eliminarRec(actual.derecho, actual.vehiculo.getCodigo()); // elimina el nodo con el valor mínimo encontrado
         }
         return actual;
